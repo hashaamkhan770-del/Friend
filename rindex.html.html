@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message from a Friend...</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0b2e 0%, #2d1b4e 50%, #4a2c5e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+        /* Floating hearts background */
+        .heart {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0;
+            animation: float 8s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            animation: slideIn 1s ease-out;
+            position: relative;
+            z-index: 10;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .teddy-container {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.8rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            animation: glow 2s ease-in-out infinite;
+            line-height: 1.3;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 20px rgba(255, 105, 180, 0.5);
+            }
+            50% {
+                text-shadow: 0 0 30px rgba(255, 105, 180, 0.8);
+            }
+        }
+
+        .message {
+            color: #e0b3ff;
+            font-size: 1.4rem;
+            margin-bottom: 35px;
+            line-height: 2;
+            padding: 0 10px;
+        }
+
+        .friendship-note {
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid #ff6b9d;
+            padding: 25px;
+            margin: 30px 0;
+            border-radius: 15px;
+            color: #ffd1e8;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            text-align: left;
+            animation: pulse 3s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+            }
+            50% {
+                box-shadow: 0 0 30px rgba(255, 107, 157, 0.6);
+            }
+        }
+
+        .friendship-note strong {
+            color: #fff;
+            font-size: 1.3rem;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        button {
+            padding: 22px 50px;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        .yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 100%);
+            color: white;
+            animation: emphasize 2s infinite;
+        }
+
+        @keyframes emphasize {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .yes-btn:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 50px rgba(255, 107, 157, 0.6);
+            animation: none;
+        }
+
+        .no-btn {
+            background: linear-gradient(135deg, #6c5ce7 0%, #a29bfe 100%);
+            color: white;
+        }
+
+        .no-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(108, 92, 231, 0.5);
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            opacity: 0;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .response-message {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            animation: fadeIn 0.5s ease-in;
+            display: none;
+            line-height: 1.8;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .yes-response {
+            background: rgba(255, 107, 157, 0.2);
+            color: #ffb3d9;
+            border: 2px solid #ff6b9d;
+        }
+
+        .no-response {
+            background: rgba(108, 92, 231, 0.2);
+            color: #c5c0ff;
+            border: 2px solid #6c5ce7;
+        }
+
+        .emoji-decoration {
+            font-size: 1.5rem;
+            display: inline-block;
+            margin: 0 8px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2rem;
+            }
+            .message {
+                font-size: 1.1rem;
+            }
+            .friendship-note {
+                font-size: 1rem;
+            }
+            button {
+                padding: 18px 35px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="teddy-container">
+            🧸💝🧸
+        </div>
+        <h1>Hey! A Friend Wants to Hear from You...</h1>
+        <p class="message">
+            I've been thinking about reaching out to you,<br>
+            and I really hope you'll take a moment to respond.<br>
+            <span class="emoji-decoration">✨</span><strong>I wanted to know if you really want to be my friend or not.</strong><span class="emoji-decoration">✨</span>
+        </p>
+
+        <div class="friendship-note">
+            <strong>💌 A Note About Friendship:</strong><br><br>
+            Real friends take a moment to reply, even if it's just to say hello. It doesn't take much time, but it means everything. As a friend, I'm asking you to please give me a response—whether it's yes or no. Either way, I'll understand and respect your answer. All I ask is that you don't leave me wondering... <span class="emoji-decoration">🥺</span>
+            <br><br>
+            <strong>⚠️ Please don't get me wrong:</strong> Whether you click "Yes" or "Not right now", both buttons will redirect you to my real Instagram ID where you can send me your response directly. I just want to hear from you! 💬
+        </div>
+
+        <p class="message" style="font-size: 1.5rem; color: #ffd1e8; margin-bottom: 10px;">
+            <strong>So, what do you say?</strong>
+        </p>
+
+        <div class="button-container">
+            <button class="yes-btn" onclick="handleYes()">
+                <span class="emoji-decoration">💕</span> Yes! Let's stay connected! <span class="emoji-decoration">💕</span>
+            </button>
+            <button class="no-btn" onclick="handleNo()">
+                <span class="emoji-decoration">🌙</span> Not right now <span class="emoji-decoration">🌙</span>
+            </button>
+        </div>
+        <div id="responseMessage" class="response-message"></div>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createHeart() {
+            const hearts = ['💖', '💝', '💕', '💗', '🌸', '✨', '🌟', '💫'];
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 8000);
+        }
+
+        // Create hearts continuously
+        setInterval(createHeart, 600);
+
+        // Create sparkles
+        function createSparkles() {
+            for (let i = 0; i < 25; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(sparkle);
+            }
+        }
+        createSparkles();
+
+        function handleYes() {
+            const responseMsg = document.getElementById('responseMessage');
+            responseMsg.className = 'response-message yes-response';
+            responseMsg.innerHTML = '🎉 This makes me SO happy! 💕<br><br>Redirecting you to Instagram to send your "YES" message...<br><br>You\'re amazing! 🥰';
+            responseMsg.style.display = 'block';
+            
+            // Create massive celebration
+            for (let i = 0; i < 25; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+            
+            // Confetti effect
+            for (let i = 0; i < 50; i++) {
+                createConfetti();
+            }
+            
+            // Redirect to Instagram DM with "Yes" message after 2 seconds
+            setTimeout(() => {
+                window.open('https://ig.me/m/hashaamkhan363?text=Yes!%20%F0%9F%92%95', '_blank');
+            }, 2000);
+        }
+
+        function handleNo() {
+            const responseMsg = document.getElementById('responseMessage');
+            responseMsg.className = 'response-message no-response';
+            responseMsg.innerHTML = '💙 Thank you for taking the time to reply! 💙<br><br>Redirecting you to Instagram to send your response...<br><br>I appreciate your honesty! 🌙✨';
+            responseMsg.style.display = 'block';
+            
+            // Redirect to Instagram DM with "No" message after 2 seconds
+            setTimeout(() => {
+                window.open('https://ig.me/m/hashaamkhan363?text=Not%20right%20now%20%F0%9F%8C%99', '_blank');
+            }, 2000);
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.innerHTML = ['🎊', '🎉', '⭐', '✨', '💫', '🌟'][Math.floor(Math.random() * 6)];
+            confetti.style.position = 'fixed';
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.top = '-50px';
+            confetti.style.fontSize = '2rem';
+            confetti.style.zIndex = '1000';
+            confetti.style.pointerEvents = 'none';
+            document.body.appendChild(confetti);
+
+            const duration = Math.random() * 3 + 2;
+            confetti.animate([
+                { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                { transform: `translateY(100vh) rotate(${Math.random() * 720}deg)`, opacity: 0 }
+            ], {
+                duration: duration * 1000,
+                easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)'
+            });
+
+            setTimeout(() => confetti.remove(), duration * 1000);
+        }
+    </script>
+</body>
+</html>
